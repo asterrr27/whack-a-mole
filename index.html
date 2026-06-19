@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Whack-a-Mole | Carnival Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Spotlight backdrop layers -->
+<div class="spotlight spotlight-1"></div>
+<div class="spotlight spotlight-2"></div>
+<div class="vignette"></div>
+
+<div class="container" id="container">
+
+  <!-- Header -->
+  <header class="header">
+    <h1 class="title">
+      <span class="title-whack">WHACK</span><span class="title-a">-A-</span><span class="title-mole">MOLE</span>
+    </h1>
+    <p class="subtitle">Carnival Arcade Edition</p>
+  </header>
+
+  <!-- Difficulty Selector -->
+  <div class="difficulty-selector" id="difficultySelector">
+    <button class="diff-btn" data-speed-min="900" data-speed-max="1400" data-time="30">EASY</button>
+    <button class="diff-btn active" data-speed-min="650" data-speed-max="1100" data-time="30">NORMAL</button>
+    <button class="diff-btn" data-speed-min="400" data-speed-max="800" data-time="30">HARD</button>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hud-box">
+      <span class="hud-label">SCORE</span>
+      <span class="hud-value" id="score">0</span>
+    </div>
+    <div class="hud-box hud-timer-box">
+      <span class="hud-label">TIME</span>
+      <span class="hud-value" id="timer">30</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">BEST</span>
+      <span class="hud-value" id="highScore">0</span>
+    </div>
+  </div>
+
+  <!-- Combo display -->
+  <div class="combo-display" id="comboDisplay">
+    <span id="comboText">COMBO x0</span>
+  </div>
+
+  <!-- Game Board -->
+  <div class="board-wrapper">
+    <div class="board" id="board"><!-- holes injected by JS --></div>
+
+    <!-- Game Over Overlay -->
+    <div class="overlay" id="gameOverOverlay">
+      <h2 class="overlay-title">TIME'S UP!</h2>
+      <p class="overlay-score">Final Score: <span id="finalScore">0</span></p>
+      <p class="overlay-best" id="newBestTag">NEW BEST SCORE!</p>
+      <button class="btn btn-primary" id="restartBtn">PLAY AGAIN</button>
+    </div>
+
+    <!-- Start Overlay -->
+    <div class="overlay" id="startOverlay">
+      <h2 class="overlay-title small">READY?</h2>
+      <p class="overlay-instructions">
+        Click or tap the moles as they pop up.<br>
+        Hit golden moles for bonus points.<br>
+        Avoid the bombs &mdash; they cost you!
+      </p>
+      <button class="btn btn-primary" id="startBtn">START GAME</button>
+    </div>
+  </div>
+
+  <!-- Instructions footer -->
+  <div class="instructions-bar">
+    <span>🖱️ Click moles to whack them</span>
+    <span>⚡ Build combos for bonus points</span>
+    <span>💣 Avoid bombs!</span>
+  </div>
+
+  <div class="controls-row">
+    <button class="btn btn-secondary" id="muteBtn">🔊 SOUND ON</button>
+    <button class="btn btn-secondary" id="resetBtn">↻ RESET</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
